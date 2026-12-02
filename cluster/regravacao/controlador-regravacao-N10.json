@@ -1,0 +1,41 @@
+{
+ "versao": "regravacao-N10: avaliacao-fatorial-s3 (DT-027, DT-028; derivacao b183527a4c88476a) com defasagem.lagInMs = 13.721595, limiar calibrado por tamanho (15/11/2026; controlador-avaliacao-s3.json 163b88b01a6d049e)",
+ "wNs": 4000000000,
+ "nLat": 100,
+ "nErr": 100,
+ "thetaLatIn": 0.05780346820809249,
+ "thetaLatOut": 0.0,
+ "thetaErrIn": 5e-324,
+ "thetaErrOut": 0.0,
+ "k": 2,
+ "m": 35,
+ "cooldownNs": 140000000000,
+ "estavelNs": 2000000000,
+ "holdViolNs": 69500485632,
+ "politica": {
+  "kLag": 1,
+  "tetoLagMs": 2000,
+  "tRebNs": 60000000000,
+  "cotaAc5": 1,
+  "p2Habilitada": false,
+  "acaoP1": "AC-7",
+  "origem": {
+   "kLag": "DT-028 secao 1, regra 7.13 da calibracao (derivacao b183527a4c88476a)",
+   "tetoLagMs": "--hotrod-timeout-ms da campanha (2000 ms, padrao de S3Parametros), igual pela R7 do W-2a",
+   "tRebNs": "state-transfer.timeout do XML (60000 ms), acima da deteccao medida de 46,8 s (local) e 46,4 s (VM)",
+   "cotaAc5": "desenho: uma vez por execucao (owners=2 tolera um no fora)",
+   "p2Habilitada": "D-B do coordenador (05/11): P2/AC-2 fora do braco B, exploratoria (P-39 em 3 de 3 e P-40 do relatorio do B-44.2)",
+   "acaoP1": "DT-028 secao 3: decisao G-1 do coordenador sobre a A4 (ignored-caches/sessions-async no lugar da parada) e V-3 (explicito no arquivo da avaliacao)"
+  }
+ },
+ "defasagem": {
+  "lagInMs": 13.721595,
+  "lagOutMs": 0.939831,
+  "passoLeituraMs": 20,
+  "origem": {
+   "lagInMs": "q99 do lag_max_ms das janelas das 6 execucoes sem falha (PL e PO, blocos 0-2) da campanha de escala com 10 nos (13-15/11/2026); limiar calibrado por tamanho em 15/11/2026",
+   "lagOutMs": "DT-028 secao 1, regra 7.12 da calibracao (complemento 1) (derivacao b183527a4c88476a)",
+   "passoLeituraMs": "wada_consistency_cloud_2011 secao 2 (leitores a 50 leituras por segundo)"
+  }
+ }
+}

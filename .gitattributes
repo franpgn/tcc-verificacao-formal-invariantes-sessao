@@ -1,0 +1,29 @@
+# Fim de linha LF para tudo o que roda na VM (Linux) ou e lido por ferramentas
+# Linux. Sem isto, core.autocrlf=true (padrao do Git for Windows) converte o
+# checkout para CRLF e quebra 'bash' ("syntax error near unexpected token $'{\r'").
+*.sh          text eol=lf
+*.bash        text eol=lf
+*.xml         text eol=lf
+*.yml         text eol=lf
+*.yaml        text eol=lf
+*.cfg         text eol=lf
+*.tla         text eol=lf
+*.properties  text eol=lf
+Containerfile text eol=lf
+Dockerfile    text eol=lf
+.gitattributes text eol=lf
+*.py          text eol=lf
+*.tsv         text eol=lf
+# Campanha de escala: entradas, JSON e matrizes com SHA-256 registrado, em LF
+cluster/escala/** text eol=lf
+# Regravacao do logout: JSON, matrizes, controladores, agenda e SHA256SUMS com SHA-256 registrado, em LF
+cluster/regravacao/** text eol=lf
+# Detector ajustado e regravacao enxuta: JSON, matrizes, controladores, agenda e SHA256SUMS com SHA-256 registrado, em LF
+cluster/fd10enxuta/** text eol=lf
+# Arquivos cujo SHA-256 e conferido (entradas da avaliacao, caches, controlador, manifestos, arquivos embutidos nos
+# roteiros de docs/): LF tambem no checkout do Windows. As pastas de brutos com '* -text' continuam byte a byte.
+*.json        text eol=lf
+*.jsonl       text eol=lf
+*.md          text eol=lf
+SHA256SUMS    text eol=lf
+*.sha256      text eol=lf

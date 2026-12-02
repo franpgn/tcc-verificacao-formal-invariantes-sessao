@@ -1,0 +1,28 @@
+# rotulo	campanha (N)	blocos (A-B ou repor:A-B)	[parar antes de i]	[saida, se nao a da campanha]
+# campanha regravacao do logout: ASYNC-F2, bracos AD, AL e AR, N = 2, 3, 4, 6, 8 e 10, blocos 0-2; rodada k = bloco k
+# quadrado latino (linhas 0 a 2 de um quadrado de Williams 6 x 6, N sorteados para os simbolos por random.Random(20261115)): r0 3 8 4 10 2 6; r1 8 10 3 6 4 2; r2 10 6 8 2 3 4
+# no fim, as reposicoes (plano 5.2) de cada N, na ordem da r2: repor --blocos 0-2 com --ordem-seed 20261115 e --s0 900000 + 1000 N
+r0-N3	3	0-0
+r0-N8	8	0-0
+r0-N4	4	0-0
+r0-N10	10	0-0
+r0-N2	2	0-0
+r0-N6	6	0-0
+r1-N8	8	1-1
+r1-N10	10	1-1
+r1-N3	3	1-1
+r1-N6	6	1-1
+r1-N4	4	1-1
+r1-N2	2	1-1
+r2-N10	10	2-2
+r2-N6	6	2-2
+r2-N8	8	2-2
+r2-N2	2	2-2
+r2-N3	3	2-2
+r2-N4	4	2-2
+rep-N10	10	repor:0-2
+rep-N6	6	repor:0-2
+rep-N8	8	repor:0-2
+rep-N2	2	repor:0-2
+rep-N3	3	repor:0-2
+rep-N4	4	repor:0-2

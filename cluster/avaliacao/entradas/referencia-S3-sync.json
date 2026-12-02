@@ -1,0 +1,44 @@
+{
+ "cenario": "S3",
+ "esquema": "referencia-p99/1",
+ "gerado_por": {
+  "script": "analysis/referencia_p99.py",
+  "sha256": "5c750ed01f4a07d5807eff5476f6d717be60a4cedc4e133d1918f1e7e7276ce8"
+ },
+ "metodo": "posto-mais-proximo",
+ "n": {
+  "Login": 1185,
+  "Validate": 27709
+ },
+ "n_min": 1000,
+ "omitidas": {
+  "Block": 23,
+  "IncrementFailure": 670,
+  "Logout": 890,
+  "ResetFailures": 107,
+  "Unblock": 109
+ },
+ "origem": [
+  {
+   "arquivo": "../dados-vm/cs3-2026-11/rc-20261106T144744Z/campanha-s3-recalibracao/exec-0005-SYNC-none-A/rep-001.csv",
+   "linhas": 9909,
+   "sha256": "640f1806aef228042a98fc58db9415a3d41d4ad1366fed4334b3cbb218d7082d"
+  },
+  {
+   "arquivo": "../dados-vm/cs3-2026-11/rc-20261106T144744Z/campanha-s3-recalibracao/exec-0011-SYNC-none-A/rep-001.csv",
+   "linhas": 10187,
+   "sha256": "6468fe069b069d53e0fd8da7e9925d212501f13a17f799319fccc7e01d92e861"
+  },
+  {
+   "arquivo": "../dados-vm/cs3-2026-11/rc-20261106T144744Z/campanha-s3-recalibracao/exec-0015-SYNC-none-A/rep-001.csv",
+   "linhas": 10597,
+   "sha256": "afe9595342a4d8d80eedcf52ce96bec2d66ee8e4163e61b9b0ce60530ff18eff"
+  }
+ ],
+ "p99_ns": {
+  "Login": 7900390,
+  "Validate": 4351899
+ },
+ "perfil": "sync",
+ "populacao": "todos-os-eventos-por-operation"
+}

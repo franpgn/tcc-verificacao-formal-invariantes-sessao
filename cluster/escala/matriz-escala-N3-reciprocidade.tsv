@@ -1,0 +1,7 @@
+i	fase	rodada	posicao	celula	modo	falha	papel	bloco	braco	controlador	seed	repoe	fusao
+0	nucleo	1	0.0	ASYNC-F2	async	F2	teste	0	PD	off	903000	-	pnn
+1	nucleo	1	0.1	ASYNC-F2	async	F2	teste	0	PL	active	903000	-	pnn
+2	nucleo	2	0.0	ASYNC-F2	async	F2	teste	1	PD	off	903100	-	pnn
+3	nucleo	2	0.1	ASYNC-F2	async	F2	teste	1	PL	active	903100	-	pnn
+4	nucleo	3	0.0	ASYNC-F2	async	F2	teste	2	PD	off	903200	-	pnn
+5	nucleo	3	0.1	ASYNC-F2	async	F2	teste	2	PL	active	903200	-	pnn

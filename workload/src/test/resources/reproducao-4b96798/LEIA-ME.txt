@@ -1,0 +1,24 @@
+Registros dourados da reproducao offline das decisoes (escala, 13/11; ReproducaoOfflineDecisoesTest).
+Origem: avaliacao fatorial oficial, codigo 4b96798 (tag int/2026-11-06-aval), copia de trabalho da analise
+oficial em dados-vm/cs3-2026-11/fat-20261108T051402Z/analise-oficial/trabalho/campanha-s3-fatorial.
+Cada <exec>/observaveis.jsonl.gz tem as linhas meta e janela do observaveis-rep-001.jsonl, e cada
+<exec>/decisoes.jsonl.gz as linhas meta e decisao do decisoes-rep-001.jsonl, nos mesmos bytes e na mesma ordem
+(as demais linhas ficam de fora so por tamanho). controlador-avaliacao-s3.json e o --controller-config da
+avaliacao (SHA-256 = param_sha256 das metas). Nao regenerar a partir do codigo atual.
+SHA-256 dos arquivos de origem:
+  14d4de692124f74f762411a15d7a3db19fd100d6f696d47b61605174cb42b6bf  exec-0000-ASYNC-F2-PO/observaveis-rep-001.jsonl
+  3689523457afe491ae7b1afc77f3f27dfaae07b3e83b0d1f07dc3abc8b720ac6  exec-0000-ASYNC-F2-PO/decisoes-rep-001.jsonl
+  51866446c106b8a0c1eefce25da23dfb9f8cc547887a5b72039e8a2daf8bffc6  exec-0002-ASYNC-F2-PL/observaveis-rep-001.jsonl
+  40e4a32bb43178f0b37f6731afab035cbd2108acee4c6f5be010c10a19003e25  exec-0002-ASYNC-F2-PL/decisoes-rep-001.jsonl
+  1ae212d7f0c608ee8981cb80f760afda3327e53f2807ff2357a1e48e3262b6c6  exec-0005-ASYNC-none-B/observaveis-rep-001.jsonl
+  33cee005be0bdc3b3a5471250295c9a1158b9763292d8e9861f97efa13344f3f  exec-0005-ASYNC-none-B/decisoes-rep-001.jsonl
+  15875417037c65dbcd2048983cd70a1501cc4d684507eb1ce6f81201b1d566a4  exec-0006-ASYNC-F3-A/observaveis-rep-001.jsonl
+  054fff2e95c2588a8672f0dce5a6a786d3014d308c3af52d18b5e905de82a55e  exec-0006-ASYNC-F3-A/decisoes-rep-001.jsonl
+  281906ec16bbeabde92765c0abf65eb6b812f1decdedb2b7acb48dd2d572fa15  exec-0011-ASYNC-F2-AL/observaveis-rep-001.jsonl
+  a1ee27005937b0edcb24b1b4ec7c91a4a18157468014177e0c5c55177396e72c  exec-0011-ASYNC-F2-AL/decisoes-rep-001.jsonl
+  f1be40a0e892a3351deeae5df182675c21fbec8029c164cc197c53c690f34065  exec-0057-ASYNC-F2-AO/observaveis-rep-001.jsonl
+  dd72787de339638a5eba8cca2c41091016a87a63f328fd6817c8794cd492e597  exec-0057-ASYNC-F2-AO/decisoes-rep-001.jsonl
+  9bc3235821bd1f94b401e583b30c60c615312b3a04dbd80421cf13091d904e71  exec-0064-ASYNC-F1-B/observaveis-rep-001.jsonl
+  f5c92809674479ef4ab6b3777602d3539189ffb3dada5f7a0bfbc519ee60b632  exec-0064-ASYNC-F1-B/decisoes-rep-001.jsonl
+  21c8c89ce7d92aca9af8eee2e6e3d722133a92b7e7b73db456106ad78da6ebeb  exec-0066-ASYNC-F4-B/observaveis-rep-001.jsonl
+  ebd453c03c9ce4a678d3a0188697c875909ad7e8a672ff464f285cf8c4199144  exec-0066-ASYNC-F4-B/decisoes-rep-001.jsonl

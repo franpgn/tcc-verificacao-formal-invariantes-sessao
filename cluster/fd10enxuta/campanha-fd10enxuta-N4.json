@@ -1,0 +1,201 @@
+{
+ "esquema": "campanha-s3/2",
+ "versao": "fd10enxuta-N4 (derivada de campanha-s3-avaliacao.json 5959a3495ca83986; 16/11/2026)",
+ "carga": "L+",
+ "escala": {
+  "carga": {
+   "usuarios": 53,
+   "s3_admin_mean_sec": 3.75,
+   "s3_limit_accounts": 13
+  },
+  "matriz": {
+   "arquivo": "matriz-fd10enxuta-N4.tsv",
+   "sha256": "5dc1204603ef8792b1a2039bba0be00a38364240c3b319f867151c2f2ce040b5",
+   "comando": "python3 -I scripts/campanha_s3_matriz.py gerar --modo escala --nucleo 'ASYNC-F2:teste:3:AD+AF+AL+AE' --ordem-seed 20261116 --s0 904000 --passo-semente 100 --i0 0 --b0 0 --saida cluster/fd10enxuta/matriz-fd10enxuta-N4.tsv",
+   "ordem_seed": 20261116,
+   "s0": 904000,
+   "passo_semente": 100,
+   "semente": "900000 + 1000 * nos + 100 * bloco (13/11/2026)",
+   "blocos": [
+    0,
+    1,
+    2
+   ],
+   "execucoes_por_bloco": {
+    "0": 4,
+    "1": 4,
+    "2": 4
+   },
+   "execucoes_por_leva": {
+    "0-2": 12
+   }
+  },
+  "orquestrador": "scripts/run-campanha-s3.sh --fase nucleo --blocos <leva> (a mesma matriz e a mesma --saida em todas as levas)",
+  "derivada_de": {
+   "arquivo": "campanha-s3-avaliacao.json",
+   "sha256": "5959a3495ca8398667135f60d968f992c382354c7ce4b79829d720ee078c1e8d"
+  },
+  "provisorio": [
+   "JAR com --controller-regravar-modo enxuta (feature/campanha-fd10-enxuta, 16/11: regravacao.modo = enxuta na meta so no AE, desfecho FIM_PARTICAO e quatro contadores no fim do decisoes 1.5) e jgroups-tcp.xml com o FD_ALL3 por propriedade: a conferir no smoke da VM (troca de vista do AF em ~10-13 s)"
+  ],
+  "notas": [
+   "mesma receita de carga, mesmas falhas, mesma formula de sementes e mesmo controlador por N da campanha de regravacao (cluster/regravacao/), para a carga casar com os mesmos blocos de antes; controlador de cada N em controlador-fd10enxuta-N<N>.json (copia byte a byte do controlador-regravacao-N<N>.json); agenda em agenda-fd10enxuta.tsv"
+  ],
+  "parametros": {
+   "regravar_logout_ms": 15000,
+   "sonda_persistencia_ms": 1000,
+   "fd_all3_timeout_ms": 10000,
+   "fd_all3_interval_ms": 2000
+  }
+ },
+ "parametros": {
+  "nos": {
+   "valor": 4,
+   "origem": "campanha detector ajustado + regravacao enxuta: clusters de 3 e 4 nos; compose gerado por scripts/gera_compose.py --nos 4"
+  },
+  "duracao_s": {
+   "valor": 300,
+   "origem": "PR do rebaseline secao 2 (run-rebaseline.sh:48); pre-registro da calibracao 4.1"
+  },
+  "warmup_min_s": {
+   "valor": 30,
+   "origem": "PR do rebaseline secao 2; pre-registro da calibracao 4.1"
+  },
+  "inj_offset_s": {
+   "valor": 49,
+   "origem": "DT-011 (+49 s da ancora); pre-registro da calibracao 4.1"
+  },
+  "f1_no": {
+   "valor": "isn2",
+   "origem": "regra da campanha de escala (13/11/2026): F1 e F3 em isn2; F2 e F4 em isn3 com N >= 3 e em isn2 com N = 2 (avaliacao oficial: isn2, PR do rebaseline secao 2 (T17); pre-registro da calibracao 4.1)"
+  },
+  "f1_dur_s": {
+   "valor": 60,
+   "origem": "PR do rebaseline secao 2 (T17); pre-registro da calibracao 4.1"
+  },
+  "f2_no": {
+   "valor": "isn3",
+   "origem": "regra da campanha de escala (13/11/2026): F1 e F3 em isn2; F2 e F4 em isn3 com N >= 3 e em isn2 com N = 2 (avaliacao oficial: isn3, plano de execucao 04/11 secao 5.2; pre-registro da calibracao 4.1)"
+  },
+  "f2_dur_s": {
+   "valor": 90,
+   "origem": "plano 5.2; padrao do inject-partition.sh (B-29); pre-registro da calibracao 4.1"
+  },
+  "f4_no": {
+   "valor": "isn3",
+   "origem": "regra da campanha de escala (13/11/2026): F1 e F3 em isn2; F2 e F4 em isn3 com N >= 3 e em isn2 com N = 2 (avaliacao oficial: isn3, alvo do S5 validado (wt-gate-v4/runs/gate-netdegrade/l1.sh:7); C-3 da DT-020)"
+  },
+  "f4_severidade": {
+   "valor": "N3",
+   "origem": "plano 5.2; S5 com --loss 20 (inject-netdegrade.sh:291); pre-registro da calibracao 4.1"
+  },
+  "f4_direcao": {
+   "valor": "out",
+   "origem": "direcao do S5 validado (04-l1.log); C-3 da DT-020"
+  },
+  "f4_dur_s": {
+   "valor": 90,
+   "origem": "igual a f2_dur_s (plano 5.2); C-3 da DT-020"
+  },
+  "hotrod_timeout_ms": {
+   "valor": 2000,
+   "origem": "S3Parametros.java:117; igual a tetoLagMs (R7 da V-W2a); pre-registro da calibracao 4.1"
+  },
+  "convergencia_teto_s": {
+   "valor": 600,
+   "origem": "DT-028 secao 1, regra 7.10 da calibracao (derivacao b183527a4c88476a)"
+  },
+  "convergencia_periodo_s": {
+   "valor": 4,
+   "origem": "= W da DT-028 (fechamento do DT-020) (derivacao b183527a4c88476a)"
+  },
+  "w_recovery_s": {
+   "valor": 191,
+   "origem": "300 - 49 - 60, acima da janela de fusao de ~96 s (opcoes-arquitetura 9.5); C-4 da DT-020"
+  },
+  "religamento_prazo_s": {
+   "valor": 60,
+   "origem": "T_reb (acoes-controlador-cluster 5.1); pre-registro da calibracao 4.1"
+  },
+  "exec_teto_s": {
+   "valor": 1019,
+   "origem": "DT-028 secao 1, regra 7.17 da calibracao (nunca abaixo de 1010 s) (derivacao b183527a4c88476a)"
+  },
+  "encerramento_folga_s": {
+   "valor": 2,
+   "origem": "T_cham = 2 s (B-26.2; acoes-controlador-cluster 5.1); C-5 da DT-020"
+  },
+  "volume_exec_mb": {
+   "valor": 14,
+   "origem": "DT-028 secao 2: guarda de disco, o maior volume medido no projeto (I-3b, braco B, 13,6 MB); a 7.17 deu 3 MiB na derivacao b183527a4c88476a"
+  },
+  "usuarios": {
+   "valor": 53,
+   "origem": "escala fraca: 13 usuarios por no, --s3-users = 13 n + 1 (n = 3: 40, o da avaliacao oficial)"
+  },
+  "s3_think_ms": {
+   "valor": 500,
+   "origem": "selecao do ponto de operacao pela regra 6.5 do piloto de 06/11 (condicao d, passagem 2: runs/p2-d-java.log, --s3-think-ms 500)"
+  },
+  "s3_session_median_sec": {
+   "valor": 10,
+   "origem": "selecao do ponto de operacao pela regra 6.5 do piloto de 06/11 (condicao d, passagem 2: runs/p2-d-java.log, --s3-session-median-sec 10)"
+  },
+  "s3_logout_prob": {
+   "valor": 0.9,
+   "origem": "selecao do ponto de operacao pela regra 6.5 do piloto de 06/11 (condicao d, passagem 2: runs/p2-d-java.log, --s3-logout-prob 0.9)"
+  },
+  "s3_admin_mean_sec": {
+   "valor": 3.75,
+   "origem": "escala fraca: o administrador escala com n, --s3-admin-mean-sec = 15 / n s (n = 3: 5, o da avaliacao oficial)"
+  },
+  "s3_replay_late_max": {
+   "valor": 306,
+   "origem": "DT-028 secao 3: regra da DT-026 secao 2.1 (acima do maior numero de candidatas ao replay tardio por execucao), o maior na recalibracao foi 305 (exec-0023-ASYNC-F4-A)"
+  },
+  "fusao_teto_s": {
+   "valor": 72,
+   "origem": "DT-028 secao 3: 48 s (maior tempo de fusao depois do end da F2 na VM, 47,8 s, em 18 F2 do X-18 e do X-19, pela sonda de topologia) x 1,5 (folga do exec_teto_s); 49 + 90 + 72 = 211 <= 300"
+  },
+  "f3_no": {
+   "valor": "isn2",
+   "origem": "regra da campanha de escala (13/11/2026): F1 e F3 em isn2; F2 e F4 em isn3 com N >= 3 e em isn2 com N = 2 (avaliacao oficial: isn2, B-40 secao 4.3; PR do rebaseline secao 2)"
+  },
+  "f3_delay_ms": {
+   "valor": 20,
+   "origem": "B-40 secao 4.3; PR do rebaseline secao 2 (20 ms)"
+  },
+  "f3_jitter_ms": {
+   "valor": 13,
+   "origem": "B-40 secao 4.3; PR do rebaseline secao 2 (13 ms)"
+  },
+  "f3_distribuicao": {
+   "valor": "normal",
+   "origem": "B-40 secao 4.3; PR do rebaseline secao 2"
+  },
+  "f3_dur_s": {
+   "valor": 251,
+   "origem": "B-40 secao 4.3; DT-011 (+49 s ate o fim da carga, 300 - 49)"
+  },
+  "s3_limit_accounts": {
+   "valor": 13,
+   "origem": "escala fraca: as contas de bloqueio escalam com n, --s3-limit-accounts = 10 n / 3 arredondado (n = 3: 10, o padrao do programa, S3Parametros.java:31, que a avaliacao oficial usou)"
+  },
+  "regravar_logout_ms": {
+   "valor": 15000,
+   "origem": "regravacao enxuta: --controller-regravar-logout 15000 --controller-regravar-modo enxuta so no braco AE (active, a1); a janela retroativa de 15 s e a da campanha de regravacao; nos bracos AD, AF e AL a opcao nao e passada"
+  },
+  "sonda_persistencia_ms": {
+   "valor": 1000,
+   "origem": "sonda de persistencia: --sonda-persistencia-ms 1000 nos quatro bracos (AD, AF, AL e AE), o mesmo instrumento da campanha de regravacao"
+  },
+  "fd_all3_timeout_ms": {
+   "valor": 10000,
+   "origem": "detector de 10 s: FD_ALL3 timeout = 10000 ms so no braco AF (-Djgroups.fd_all3.timeout na partida dos nos); nos outros bracos vale o padrao do JGroups 5.3.16 da imagem (40000 ms, FailureDetection, conferido no jgroups-5.3.16.Final.jar)"
+  },
+  "fd_all3_interval_ms": {
+   "valor": 2000,
+   "origem": "detector de 10 s: FD_ALL3 interval = 2000 ms so no braco AF, a mesma proporcao 5:1 do padrao do JGroups 5.3.16 (40000 / 8000 ms); nos outros bracos, 8000 ms"
+  }
+ }
+}

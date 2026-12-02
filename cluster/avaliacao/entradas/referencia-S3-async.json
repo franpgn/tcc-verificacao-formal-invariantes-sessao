@@ -1,0 +1,56 @@
+{
+ "cenario": "S3",
+ "esquema": "referencia-p99/1",
+ "gerado_por": {
+  "script": "analysis/referencia_p99.py",
+  "sha256": "5c750ed01f4a07d5807eff5476f6d717be60a4cedc4e133d1918f1e7e7276ce8"
+ },
+ "metodo": "posto-mais-proximo",
+ "n": {
+  "IncrementFailure": 1050,
+  "Login": 1960,
+  "Logout": 1489,
+  "Validate": 46102
+ },
+ "n_min": 1000,
+ "omitidas": {
+  "Block": 34,
+  "ResetFailures": 142,
+  "Unblock": 185
+ },
+ "origem": [
+  {
+   "arquivo": "../dados-vm/cs3-2026-11/rc-20261106T144744Z/campanha-s3-recalibracao/exec-0006-ASYNC-none-A/rep-001.csv",
+   "linhas": 10096,
+   "sha256": "5c9bfc4abbdb73d1dbf26b7154d181d07fa40674d6e0547e03dd077a7fbaf3a6"
+  },
+  {
+   "arquivo": "../dados-vm/cs3-2026-11/rc-20261106T144744Z/campanha-s3-recalibracao/exec-0020-ASYNC-none-A/rep-001.csv",
+   "linhas": 10250,
+   "sha256": "8d849333197db166ee1919581b5642947ba1f12d5a56f2d796a42a6cedb8884b"
+  },
+  {
+   "arquivo": "../dados-vm/cs3-2026-11/rc-20261106T144744Z/campanha-s3-recalibracao/exec-0025-ASYNC-none-A/rep-001.csv",
+   "linhas": 10061,
+   "sha256": "d35dd71d4fb6bc872050979ab7d1ba6e50e9c85e0300eb02eaae753d2eb5d613"
+  },
+  {
+   "arquivo": "../dados-vm/cs3-2026-11/rc-20261106T144744Z/campanha-s3-recalibracao/exec-0026-ASYNC-none-A/rep-001.csv",
+   "linhas": 10275,
+   "sha256": "5b20694d304c23dce6a3ff17e30d9a5775cd32c15a334cfc0deb0ff82c9d382c"
+  },
+  {
+   "arquivo": "../dados-vm/cs3-2026-11/rc-20261106T144744Z/campanha-s3-recalibracao/exec-0028-ASYNC-none-A/rep-001.csv",
+   "linhas": 10280,
+   "sha256": "8c9d7e924dfed6b0ee0135ecc25e4d500e71789c28102b67182e33646a7db809"
+  }
+ ],
+ "p99_ns": {
+  "IncrementFailure": 4117287,
+  "Login": 6369031,
+  "Logout": 7052307,
+  "Validate": 4369513
+ },
+ "perfil": "async",
+ "populacao": "todos-os-eventos-por-operation"
+}
